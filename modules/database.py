@@ -1,3 +1,4 @@
+
 import os
 from pathlib import Path
 
@@ -18,6 +19,26 @@ class DatabaseManager:
 
     def connect(self):
         """Подключается к базе данных PostgreSQL."""
+
+        required_vars = [
+            "DB_HOST",
+            "DB_NAME",
+            "DB_USER",
+            "DB_PASSWORD"
+        ]
+
+        missing_vars = [
+            var for var in required_vars
+            if not os.getenv(var) or not os.getenv(var).strip()
+        ]
+
+        if missing_vars:
+            raise ValueError(
+                "Ошибка конфигурации: отсутствуют обязательные "
+                f"переменные окружения: {', '.join(missing_vars)}. "
+                "Проверьте файл .env."
+            )
+
         if self.connection is None or self.connection.closed:
             self.connection = psycopg.connect(
                 host=os.getenv("DB_HOST"),
