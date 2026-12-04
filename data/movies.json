@@ -1,1 +1,12 @@
-[]
+[
+    {
+        "id": 1,
+        "title": "Interstellar",
+        "year": 2014,
+        "genre": "Science Fiction",
+        "director": "Christopher Nolan",
+        "status": "watched",
+        "rating": 10,
+        "note": "Amazing movie"
+    }
+]
