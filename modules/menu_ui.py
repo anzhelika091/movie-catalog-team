@@ -1,4 +1,6 @@
+
 def print_header():
+    """Выводит заголовок приложения."""
     print("=" * 45)
     print("           MY MOVIE CATALOG")
     print("       Your personal movie collection")
@@ -6,6 +8,7 @@ def print_header():
 
 
 def print_menu():
+    """Выводит главное меню."""
     print("\nГЛАВНОЕ МЕНЮ")
     print("-" * 45)
     print("1. Добавить фильм")
@@ -23,6 +26,7 @@ def print_menu():
 
 
 def get_menu_choice():
+    """Получает и проверяет выбор пользователя."""
     choice = input("Выберите действие: ").strip()
 
     if choice not in [str(i) for i in range(11)]:
