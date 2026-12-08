@@ -1,4 +1,3 @@
-
 import os
 from pathlib import Path
 
@@ -6,7 +5,6 @@ import psycopg
 from dotenv import load_dotenv
 
 from .models import Movie
-
 
 # Загрузка настроек из .env в корневой папке проекта
 ENV_PATH = Path(__file__).resolve().parent.parent / ".env"
@@ -18,17 +16,12 @@ class DatabaseManager:
         self.connection = None
 
     def connect(self):
-        """Подключается к базе данных PostgreSQL."""
 
-        required_vars = [
-            "DB_HOST",
-            "DB_NAME",
-            "DB_USER",
-            "DB_PASSWORD"
-        ]
+        required_vars = ["DB_HOST", "DB_NAME", "DB_USER", "DB_PASSWORD"]
 
         missing_vars = [
-            var for var in required_vars
+            var
+            for var in required_vars
             if not os.getenv(var) or not os.getenv(var).strip()
         ]
 
@@ -45,20 +38,18 @@ class DatabaseManager:
                 port=int(os.getenv("DB_PORT", "5432")),
                 dbname=os.getenv("DB_NAME"),
                 user=os.getenv("DB_USER"),
-                password=os.getenv("DB_PASSWORD")
+                password=os.getenv("DB_PASSWORD"),
             )
 
         return self.connection
 
     def close(self):
-        """Закрывает соединение с базой данных."""
         if self.connection is not None:
             if not self.connection.closed:
                 self.connection.close()
             self.connection = None
 
     def add_movie(self, movie):
-        """Добавляет фильм в базу данных."""
         connection = self.connect()
 
         try:
@@ -77,8 +68,8 @@ class DatabaseManager:
                         movie.director,
                         movie.status,
                         movie.rating,
-                        movie.note
-                    )
+                        movie.note,
+                    ),
                 )
 
                 movie_id = cursor.fetchone()[0]
@@ -93,19 +84,16 @@ class DatabaseManager:
             raise
 
     def get_movies(self):
-        """Возвращает список всех фильмов в виде объектов Movie."""
         connection = self.connect()
 
         try:
             with connection.cursor() as cursor:
-                cursor.execute(
-                    """
+                cursor.execute("""
                     SELECT id, title, year, genre, director,
                            status, rating, note
                     FROM films
                     ORDER BY id
-                    """
-                )
+                    """)
 
                 rows = cursor.fetchall()
 
@@ -122,7 +110,7 @@ class DatabaseManager:
                     director=row[4],
                     status=row[5],
                     rating=row[6],
-                    note=row[7]
+                    note=row[7],
                 )
                 movies.append(movie)
 
@@ -133,7 +121,6 @@ class DatabaseManager:
             raise
 
     def update_movie(self, movie_id, **fields):
-        """Изменяет указанные поля фильма."""
         allowed_fields = {
             "title",
             "year",
@@ -141,7 +128,7 @@ class DatabaseManager:
             "director",
             "status",
             "rating",
-            "note"
+            "note",
         }
 
         if not fields:
@@ -161,7 +148,7 @@ class DatabaseManager:
                     FROM films
                     WHERE id = %s
                     """,
-                    (movie_id,)
+                    (movie_id,),
                 )
 
                 row = cursor.fetchone()
@@ -178,7 +165,7 @@ class DatabaseManager:
                     "director": row[4],
                     "status": row[5],
                     "rating": row[6],
-                    "note": row[7]
+                    "note": row[7],
                 }
 
                 movie_data.update(fields)
@@ -205,8 +192,8 @@ class DatabaseManager:
                         updated_movie.status,
                         updated_movie.rating,
                         updated_movie.note,
-                        movie_id
-                    )
+                        movie_id,
+                    ),
                 )
 
             connection.commit()
@@ -217,15 +204,11 @@ class DatabaseManager:
             raise
 
     def delete_movie(self, movie_id):
-        """Удаляет фильм по его ID."""
         connection = self.connect()
 
         try:
             with connection.cursor() as cursor:
-                cursor.execute(
-                    "DELETE FROM films WHERE id = %s",
-                    (movie_id,)
-                )
+                cursor.execute("DELETE FROM films WHERE id = %s", (movie_id,))
 
                 deleted = cursor.rowcount > 0
 
