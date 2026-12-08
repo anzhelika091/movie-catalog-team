@@ -6,7 +6,6 @@ from dotenv import load_dotenv
 
 from .models import Movie
 
-# Загрузка настроек из .env в корневой папке проекта
 ENV_PATH = Path(__file__).resolve().parent.parent / ".env"
 load_dotenv(ENV_PATH)
 
