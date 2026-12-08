@@ -1,4 +1,3 @@
-
 from modules.database import DatabaseManager
 from modules.file_manager import save_movies
 from modules.menu_ui import print_header, print_menu, get_menu_choice
@@ -7,7 +6,6 @@ from modules.service import MovieService
 
 
 def read_text(prompt):
-    """Получает непустой текст."""
     while True:
         value = input(prompt).strip()
         if value:
@@ -16,7 +14,6 @@ def read_text(prompt):
 
 
 def read_int(prompt, minimum=None, maximum=None):
-    """Получает целое число с проверкой."""
     while True:
         try:
             value = int(input(prompt))
@@ -36,7 +33,6 @@ def read_int(prompt, minimum=None, maximum=None):
 
 
 def print_movies(movies):
-    """Выводит список фильмов."""
     if not movies:
         print("\nФильмы не найдены.")
         return
@@ -60,7 +56,6 @@ def print_movies(movies):
 
 
 def add_movie(database):
-    """Добавляет новый фильм."""
     print("\nДОБАВЛЕНИЕ ФИЛЬМА")
 
     title = read_text("Название: ")
@@ -69,26 +64,18 @@ def add_movie(database):
     director = read_text("Режиссёр: ")
     note = input("Заметка (необязательно): ").strip() or None
 
-    movie = Movie(
-        title=title,
-        year=year,
-        genre=genre,
-        director=director,
-        note=note
-    )
+    movie = Movie(title=title, year=year, genre=genre, director=director, note=note)
 
     movie_id = database.add_movie(movie)
     print(f"\nФильм успешно добавлен! ID: {movie_id}")
 
 
 def show_all_movies(database):
-    """Показывает все фильмы."""
     movies = database.get_movies()
     print_movies(movies)
 
 
 def search_movie(database, service):
-    """Ищет фильмы по названию, жанру или году."""
     query = read_text("Введите название, жанр или год: ")
     movies = database.get_movies()
 
@@ -97,14 +84,10 @@ def search_movie(database, service):
 
 
 def edit_movie(database):
-    """Изменяет информацию о фильме."""
     movie_id = read_int("Введите ID фильма: ", minimum=1)
     movies = database.get_movies()
 
-    movie = next(
-        (item for item in movies if item.id == movie_id),
-        None
-    )
+    movie = next((item for item in movies if item.id == movie_id), None)
 
     if movie is None:
         print("Фильм с таким ID не найден.")
@@ -146,14 +129,10 @@ def edit_movie(database):
 
 
 def delete_movie(database):
-    """Удаляет фильм."""
     movie_id = read_int("Введите ID фильма: ", minimum=1)
 
     movies = database.get_movies()
-    movie = next(
-        (item for item in movies if item.id == movie_id),
-        None
-    )
+    movie = next((item for item in movies if item.id == movie_id), None)
 
     if movie is None:
         print("Фильм с таким ID не найден.")
@@ -172,14 +151,10 @@ def delete_movie(database):
 
 
 def mark_as_watched(database):
-    """Отмечает фильм как просмотренный."""
     movie_id = read_int("Введите ID фильма: ", minimum=1)
     movies = database.get_movies()
 
-    movie = next(
-        (item for item in movies if item.id == movie_id),
-        None
-    )
+    movie = next((item for item in movies if item.id == movie_id), None)
 
     if movie is None:
         print("Фильм с таким ID не найден.")
@@ -194,14 +169,10 @@ def mark_as_watched(database):
 
 
 def rate_movie(database):
-    """Ставит оценку фильму."""
     movie_id = read_int("Введите ID фильма: ", minimum=1)
     movies = database.get_movies()
 
-    movie = next(
-        (item for item in movies if item.id == movie_id),
-        None
-    )
+    movie = next((item for item in movies if item.id == movie_id), None)
 
     if movie is None:
         print("Фильм с таким ID не найден.")
@@ -216,7 +187,6 @@ def rate_movie(database):
 
 
 def movie_collections(database, service):
-    """Формирует подборки фильмов."""
     print("\nПОДБОРКИ ФИЛЬМОВ")
     print("1. По жанру")
     print("2. По минимальной оценке")
@@ -260,7 +230,6 @@ def movie_collections(database, service):
 
 
 def show_statistics(database, service):
-    """Выводит статистику коллекции."""
     movies = database.get_movies()
     stats = service.calculate_statistics(movies)
 
@@ -281,7 +250,6 @@ def show_statistics(database, service):
 
 
 def save_report(database):
-    """Сохраняет коллекцию в JSON-файл."""
     movies = database.get_movies()
     save_movies(movies)
 
